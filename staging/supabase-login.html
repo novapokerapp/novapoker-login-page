@@ -425,19 +425,28 @@
     <script>
         // Configuration
         //
-        // ENVIRONMENT (2026-09-28): the same file is served twice by GitHub Pages —
-        //   /supabase-login.html          → PRODUCTION Supabase (custom domain auth.novapoker.app)
-        //   /staging/supabase-login.html  → STAGING Supabase: branch "staging" of project "Nova Poker" (hcmvymjzehkufvsvqkby, eu-central-1 Frankfurt)
+        // ENVIRONMENT (2026-09-28; Frankfurt production page added 2026-11-15): the same file is served
+        // three times by GitHub Pages, and the PATH picks the Supabase project —
+        //   /supabase-login.html          → PRODUCTION today (Mumbai, custom domain auth.novapoker.app)
+        //   /fra/supabase-login.html      → NEW PRODUCTION: project "Nova Poker", main branch
+        //                                    (wwvaztlszjltspkydhpw, eu-central-1 Frankfurt) — the release build
+        //   /staging/supabase-login.html  → STAGING: branch "staging" of project "Nova Poker"
+        //                                    (hcmvymjzehkufvsvqkby, eu-central-1 Frankfurt)
         // The environment is chosen by the PATH, never by a query string, because Supabase
         // OAuth/e-mail links come back to `origin + pathname` and would drop a query.
-        // Keep /staging/supabase-login.html a byte-identical copy of this file (sync-staging.sh).
+        // Keep /staging/ and /fra/ byte-identical copies of this file (sync-staging.sh).
         var IS_STAGING = /\/staging\//.test(window.location.pathname);
+        var IS_FRA_PRODUCTION = /\/fra\//.test(window.location.pathname);
         var SUPABASE_URL = IS_STAGING
             ? 'https://hcmvymjzehkufvsvqkby.supabase.co'
-            : 'https://auth.novapoker.app';
+            : IS_FRA_PRODUCTION
+                ? 'https://wwvaztlszjltspkydhpw.supabase.co'
+                : 'https://auth.novapoker.app';
         var SUPABASE_ANON_KEY = IS_STAGING
             ? 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhjbXZ5bWp6ZWhrdWZ2c3Zxa2J5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQzMjA0NzAsImV4cCI6MjEwOTg5NjQ3MH0.UJHRUyKxZO9Ltys2KnMvojIaFr20uatgbCkTUU8sr0Y'
-            : 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR0anFveGRxcGRjeHJjcXdza3V1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjU0NTM1NjcsImV4cCI6MjA4MTAyOTU2N30.7SnUPGhtSkmaML_wDx_smmtrGyS4qiNHFk977_2YZ34';
+            : IS_FRA_PRODUCTION
+                ? 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind3dmF6dGxzempsdHNwa3lkaHB3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQzMTQ1MTIsImV4cCI6MjEwOTg5MDUxMn0.tu-p2XDjP8z4GsetO44TLjmtxEe2QjTlOyWpwlaZUjw'
+                : 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR0anFveGRxcGRjeHJjcXdza3V1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjU0NTM1NjcsImV4cCI6MjA4MTAyOTU2N30.7SnUPGhtSkmaML_wDx_smmtrGyS4qiNHFk977_2YZ34';
         var UNITY_CALLBACK = 'novapoker://callback';
         // Where Supabase sends the user back after an e-mail confirmation / OAuth round trip:
         // this very page (same environment), which then hands the session to Unity.
